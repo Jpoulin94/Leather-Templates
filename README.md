@@ -6,6 +6,17 @@ Design leather pattern pieces, add punch holes or a stitch line along the edges 
 
 The app is a single web page with nothing to install and no internet connection needed.
 
+**Open it online:** https://jpoulin94.github.io/Leather-Templates/
+
+### Add it to your home screen
+Once added, it opens full screen like an app and works without an internet connection.
+- **iPhone / iPad (Safari):** open the link, tap **Share** (the square with an arrow), then **Add to Home Screen**, then **Add**.
+- **Android (Chrome):** open the link, tap the **⋮** menu, then **Add to Home screen** (or **Install app**), then **Install**.
+- **Computer (Chrome or Edge):** open the link and click the install icon at the right end of the address bar.
+
+Projects are saved on each device separately. On an iPhone, the home-screen app keeps its own saved projects apart from Safari's, so use **File → Download project file** / **Load project file…** to move a project between them.
+
+### Or run it from a folder
 1. Download the repository (green **Code** button, then **Download ZIP**) and unzip it.
 2. Open `index.html` in Chrome, Edge, Firefox or Safari.
 
@@ -97,3 +108,4 @@ npm start       # optional: serve the folder on http://localhost:8080
 - `js/render.js`, `js/pdf.js`: SVG and PDF output
 - `js/storage.js`: saving and file download
 - `js/app.js`: user interface
+- `manifest.webmanifest`, `sw.js`, `icons/`: home-screen install and offline use. When adding a file the page loads, add it to `FILES` in `sw.js` too (a test checks this).
