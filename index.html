@@ -4,6 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Leather Templates</title>
+    <meta name="description" content="Design leather pattern pieces with punch holes and stitch lines, and print them at true size." />
+    <meta name="theme-color" content="#a0562a" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Leather" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -84,5 +94,16 @@
     <script src="js/pdf.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/app.js"></script>
+    <script>
+      // Installable app: works offline once opened from a web address.
+      // Opening index.html straight from a folder still works as before.
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+          // Ask the browser to keep saved projects even when space runs low.
+          if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>
